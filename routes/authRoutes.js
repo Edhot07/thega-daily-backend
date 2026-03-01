@@ -1,11 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const cors = require("cors");
-const {
-  adminLogin,
-  adminLogout,
-  adminSignup,
-} = require("../controllers/authControllers");
+const { adminLogin, adminLogout } = require("../controllers/authControllers");
 const { requireAdmin } = require("../middleware/validator");
 const {
   serviceList,
@@ -14,7 +10,6 @@ const {
   serviceDelete,
 } = require("../controllers/serviceController");
 
-router.post("/admin/signup", adminSignup);
 router.post("/admin/login", adminLogin);
 router.post("/admin/logout", adminLogout);
 
